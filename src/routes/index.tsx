@@ -1,4 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import Card from '../components/Card'
+
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -6,8 +8,10 @@ export const Route = createFileRoute('/')({
 
 function Index() {
   return (
-    <h1 className="text-3xl font-bold underline">
-      Hello World!
-    </h1>
+    <div>
+      <Card type="LOCATION" title="Porto das Brumas">
+        CARD <br /><br /><br /><br />
+      </Card>
+    </div>
   )
 }
