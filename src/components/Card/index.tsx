@@ -8,7 +8,7 @@ import {
   FaScroll,
 } from 'react-icons/fa6'
 
-type CardType = 'LOCATION' | 'NPC' | 'ITEM' | 'HOOK'
+type CardType = 'LOCATION' | 'NPC' | 'ITEM' | 'PLOT_HOOK'
 
 interface CardProps extends PropsWithChildren {
   className?: string
@@ -22,28 +22,28 @@ const TYPE_STYLES: Record<CardType, string> = {
   LOCATION: 'border-l-sky-500 shadow-glow-location',
   NPC: 'border-l-green-500 shadow-glow-npc',
   ITEM: 'border-l-purple-300 shadow-glow-item',
-  HOOK: 'border-l-amber-500 shadow-glow-hook',
+  PLOT_HOOK: 'border-l-amber-500 shadow-glow-hook',
 }
 
 const TYPE_ICONS: Record<CardType, React.ReactNode> = {
   LOCATION: <FaMapLocationDot />,
   NPC: <FaUser />,
   ITEM: <FaGem />,
-  HOOK: <FaScroll />,
+  PLOT_HOOK: <FaScroll />,
 }
 
 const TYPE_LABELS: Record<CardType, string> = {
   LOCATION: 'Local',
   NPC: 'NPC',
   ITEM: 'Item',
-  HOOK: 'Gancho',
+  PLOT_HOOK: 'Gancho',
 }
 
 const TYPE_COLORS: Record<CardType, string> = {
   LOCATION: 'text-sky-400',
   NPC: 'text-green-400',
   ITEM: 'text-purple-300',
-  HOOK: 'text-amber-400',
+  PLOT_HOOK: 'text-amber-400',
 }
 
 const Card = ({ children, className = '', type, title, tags, actions }: CardProps) => {
