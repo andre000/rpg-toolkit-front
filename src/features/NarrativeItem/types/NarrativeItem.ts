@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CardType = z.enum([
+export const NarrativeItemType = z.enum([
   'LOCATION',
   'NPC',
   'ITEM',
@@ -9,7 +9,7 @@ export const CardType = z.enum([
 
 export const SuggestionSchema = z.object({
   name: z.string(),
-  type: CardType,
+  type: NarrativeItemType,
   description: z.string(),
 });
 
@@ -28,12 +28,12 @@ export const NarrativeItemSchema = z.object({
   childrenCount: z.number().int(),
   name: z.string(),
   imageUrl: z.string().url(),
-  type: CardType,
+  type: NarrativeItemType,
   tags: z.array(z.string()).nullable(),
   properties: NarrativeItemPropertiesSchema,
 });
 
-export type CardType = z.infer<typeof CardType>;
+export type NarrativeItemType = z.infer<typeof NarrativeItemType>;
 export type Suggestion = z.infer<typeof SuggestionSchema>;
 export type NarrativeItemProperties = z.infer<typeof NarrativeItemPropertiesSchema>;
 export type NarrativeItem = z.infer<typeof NarrativeItemSchema>;
