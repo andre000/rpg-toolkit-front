@@ -16,6 +16,8 @@ interface CardProps extends PropsWithChildren {
   title?: string
   tags?: ReactNode[]
   actions?: ReactNode[]
+  headerActions?: ReactNode
+  image?: string
 }
 
 const TYPE_STYLES: Record<CardType, string> = {
@@ -46,7 +48,7 @@ const TYPE_COLORS: Record<CardType, string> = {
   PLOT_HOOK: 'text-amber-400',
 }
 
-const Card = ({ children, className = '', type, title, tags, actions }: CardProps) => {
+const Card = ({ children, className = '', type, title, tags, actions, image, headerActions }: CardProps) => {
   const baseRef =
     'bg-obsidian/85 rounded border-l-[3px] p-5 animate-slide-in relative z-10 transition-all duration-300 hover:translate-x-1'
   const defaultShadow = 'shadow-card-base border-white/8'
@@ -57,6 +59,7 @@ const Card = ({ children, className = '', type, title, tags, actions }: CardProp
 
   return (
     <div className={`${baseRef} ${typeClass} ${className}`}>
+
       {title && (
         <div className="flex justify-between items-start mb-3 border-b border-white/5 pb-2">
           <div className="flex flex-col gap-1">
@@ -74,9 +77,21 @@ const Card = ({ children, className = '', type, title, tags, actions }: CardProp
               {title}
             </h3>
           </div>
-          <button className="text-gray-600 hover:text-gold-400 transition cursor-pointer">
-            <FaFeatherPointed />
-          </button>
+          <div className="flex items-center gap-3">
+            {headerActions}
+            <button className="text-gray-600 hover:text-gold-400 transition cursor-pointer">
+              <FaFeatherPointed />
+            </button>
+          </div>
+        </div>
+      )}
+      {image && (
+        <div className="mb-4 h-64 w-full relative group overflow-hidden rounded-md border border-white/10 shadow-inner">
+          <img
+            src={image}
+            alt={title || 'Card Image'}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
         </div>
       )}
       {tags && <div className="flex flex-wrap gap-2 mb-4">{tags}</div>}
