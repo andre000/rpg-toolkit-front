@@ -86,11 +86,11 @@ const Card = ({ children, className = '', type, title, tags, actions, image, hea
         </div>
       )}
       {image && (
-        <div className="mb-4 h-64 w-full relative group overflow-hidden rounded-md border border-white/10 shadow-inner">
+        <div className="mb-4 max-h-64 w-full relative group overflow-hidden rounded-md border border-white/10 shadow-inner transition-[max-height] duration-700 ease-in-out hover:max-h-96">
           <img
             src={image}
             alt={title || 'Card Image'}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
           />
         </div>
       )}
